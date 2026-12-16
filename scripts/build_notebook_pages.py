@@ -63,10 +63,10 @@ def main():
                     "https://shankswang953.github.io/COATI/",
                     "https://shankswang953.github.io/COATI_website/",
                 )
-                cell.source = cell.source.replace(
-                    "(gastrulation/README.md)",
-                    "(gastrulation/index.md)",
-                )
+                for section in ("gastrulation", "syntheticdata"):
+                    cell.source = cell.source.replace(
+                        f"({section}/README.md)", f"({section}/index.md)"
+                    )
         # MyST-NB renders each notebook within the documentation theme.
         destination = out / relative
         destination.parent.mkdir(parents=True, exist_ok=True)

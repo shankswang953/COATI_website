@@ -148,5 +148,12 @@ result.plot_velocity(embedding=umap_coordinates, points=primary_coordinates,
 
 `write_velocity` defaults to modifying the supplied AnnData and returns it; copy=True
 leaves the input unchanged. This is the only plotting workflow that writes vectors.
-For CLI plotting, use `coati plot-velocity --help`. For a fully runnable toy example,
-use `examples/run_velocity.py` for the plotting API, the [synthetic data experiments](tutorials/syntheticdata/index.md) for a controlled toy, or [gastrulation dynamics](tutorials/gastrulation/gastrulationDynamics.ipynb) for biological AnnData.
+For command-line options, run `coati plot-velocity --help`. To generate an example
+from synthetic data, run the following command from the COATI repository root:
+
+```bash
+python -m examples.synthetic.run_velocity --output outputs/velocity
+```
+
+See [gastrulation dynamics](tutorials/gastrulation/gastrulationDynamics.ipynb)
+for an example using paired biological data.

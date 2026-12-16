@@ -2,10 +2,9 @@
 
 [Website](https://shankswang953.github.io/COATI_website/) · [Tutorials](https://shankswang953.github.io/COATI_website/tutorials.html) · [COATI package](https://github.com/shankswang953/COATI)
 
-This repository owns the COATI documentation website, its static assets,
-animation source and GitHub Pages deployment. The installable Python package,
-experiments and executable tutorial notebooks are maintained in the separate
-[COATI](https://github.com/shankswang953/COATI) repository.
+This repository contains the source for the COATI documentation and animations.
+The [COATI repository](https://github.com/shankswang953/COATI) contains the Python
+package, experiments and executable notebooks.
 
 ## Structure
 
@@ -43,8 +42,8 @@ it does not execute notebook cells or run any training.
 
 Push changes to this repository's `main` branch to publish the website.
 The **Publish documentation** workflow installs the COATI revision recorded in
-`package-ref.txt`, then builds and deploys the public site. No OpenAI account is
-required to view it. Changes in the package repository do not publish a website.
+`package-ref.txt`, builds the documentation and deploys it to GitHub Pages.
+Pushing to the package repository alone does not update the site.
 
 To refresh package documentation, update `package-ref.txt` to the desired COATI
 commit and rebuild with the matching package checkout. Commit the refreshed

@@ -27,10 +27,11 @@ classifier and ATAC UMAP on optimization rows, then use that same UMAP's
 quantify label agreement in the original secondary features. For FiLM, stage
 consistency is conditional on the provided time, not independent time inference.
 
-The same biological example runs as a script:
+From the COATI repository root, set `--data-dir` to the folder containing the
+paired `rna.h5ad` and `atac.h5ad` files:
 
 ```bash
-python examples/run_map_quality.py --data-dir /path/to/gastrulation --output outputs/map-quality
+python -m examples.gastrulation.map_quality --data-dir /path/to/gastrulation --output outputs/map-quality
 ```
 
 Use `--map-kind mlp` for time-independent fitting or `--reuse` with an existing
@@ -107,9 +108,9 @@ A PyTorch module can implement `forward(q, t)` or a time-independent `forward(q)
 ## Command line
 
 ```bash
-python examples/run_toy.py --dataset paired --output outputs/film
-python examples/run_toy.py --dataset paired --map-type mlp --map-epochs 300 --output outputs/mlp
-python examples/run_paired_loso.py --output outputs/paired-loso
+python -m examples.synthetic.run_toy --dataset paired --output outputs/film
+python -m examples.synthetic.run_toy --dataset paired --map-type mlp --map-epochs 300 --output outputs/mlp
+python -m examples.synthetic.run_paired_loso --output outputs/paired-loso
 ```
 
 For `coati fit`, `--map-config map.json` accepts the fields of `MapConfig`. The main configuration selects `map_type` and enables synchronization.

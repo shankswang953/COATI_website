@@ -1,8 +1,6 @@
 # Installation
 
-Use Python 3.10 or newer in a fresh environment. COATI is an independent
-package: its training engine is included, and the original TraInf repositories
-are not required.
+Use Python 3.10 or newer on macOS or Linux. The examples run on a CPU.
 
 ## Install directly from GitHub
 
@@ -10,14 +8,12 @@ are not required.
 python -m pip install "coati-trajectory[visualization] @ git+https://github.com/shankswang953/COATI.git"
 ```
 
-This installs COATI plus AnnData and UMAP support. For training only, omit
-`[visualization]`; add `notebooks` to the extras if you use Jupyter. Import the
-package as `coati`. The distribution name is `coati-trajectory`; it is not yet
-published on PyPI.
+Import the package as `coati`. The `visualization` extra installs AnnData and
+UMAP support. Omit it if you only need the core training routines.
 
 ## Editable installation and notebooks
 
-Clone the repository to obtain the example scripts and notebook files:
+Clone the repository to get the example scripts, notebooks and demo data:
 
 ```bash
 git clone https://github.com/shankswang953/COATI.git
@@ -25,30 +21,24 @@ cd COATI
 python -m venv .venv
 source .venv/bin/activate
 python -m pip install -e '.[notebooks,visualization]'
+python -m jupyter lab notebooks/syntheticdata/balancedGaussianbump.ipynb
 ```
 
-On Windows activate with `.venv\Scripts\activate`. For training only, install `-e .`. AnnData and notebook support are optional extras; the core numerical dependencies install with the package. Import name: `coati`. Distribution name: `coati-trajectory`. No PyPI release is currently assumed.
+Run all cells in the [Gaussian bump notebook](tutorials/syntheticdata/balancedGaussianbump.ipynb)
+to compare trajectories with and without synchronization. For your own data,
+see the [quick start](quickstart.md).
 
 ## CPU and GPU
 
-The public default is `device="cpu"`. Use `Config(device="cuda:0")` for a compatible CUDA environment, or `device="mps"` explicitly on supported Macs. `device="auto"` preserves the original CUDA/MPS/CPU selection. Only CPU has been checked in this release.
+COATI uses the CPU by default. To use an NVIDIA GPU, install a CUDA-compatible
+build of PyTorch and set `device="cuda:0"`. On supported Macs, use `device="mps"`.
+With `device="auto"`, COATI checks for CUDA first, then MPS, and otherwise uses
+the CPU. The automated tests run on CPUs.
 
-## Website source
+If you encounter OpenMP conflicts on macOS, try a fresh virtual environment
+rather than mixing conda and pip installations of numerical libraries.
 
-Website source, assets and publishing tools are maintained separately in
-[COATI_website](https://github.com/shankswang953/COATI_website).
-See that repository for local preview instructions. They are not part of the
-COATI package installation.
+## Building the documentation
 
-## Existing conda environments
-
-Prefer the fresh environment above. Mixed conda/pip OpenMP runtimes can conflict on macOS. COATI does not set `KMP_DUPLICATE_LIB_OK`, change global tensor defaults or silently select a different solver to mask environment issues.
-
-For the AnnData/UMAP velocity tutorial:
-
-```bash
-python -m pip install -e '.[visualization,notebooks]'
-```
-
-UMAP fitting is optional: plotting an existing embedding only needs the base
-plotting dependencies and AnnData if that input type is used.
+See [COATI_website](https://github.com/shankswang953/COATI_website) for the
+website source and local preview instructions.

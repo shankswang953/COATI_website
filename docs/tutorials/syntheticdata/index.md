@@ -1,20 +1,19 @@
 # Synthetic data
 
-The Gaussian experiments reuse exactly the same committed AnnData and frozen cross-modal
-map. BranchSync is a separate five-snapshot paired branching experiment generated directly
-from its original seed-42 recipe.
+The Gaussian bump tutorials use the same observations and pretrained map.
+BranchSync uses five paired snapshots with a branching pattern that is more
+pronounced in the secondary space.
 
-- [Balanced Gaussian bump](balancedGaussianbump.ipynb): synchronized and primary-only
-  vector fields with conserved mass.
-- [Unbalanced Gaussian bump](unbalancedGaussianbump.ipynb): the same comparison with
-  terminal mass set to twice the initial mass, plus red-blue instantaneous growth along
-  every trajectory.
-- [Cy comparison](cyComparison.ipynb): one balanced no-sync baseline and synchronized
-  runs at $C_y=0.1$, $0.5$ and $0.7$, all from the same model initialization.
-- [BranchSync](BranchSync.ipynb): weak branching in the primary space, an amplified split
-  in the secondary space, a freshly validated time-conditioned map and the balanced
-  5,000-step comparison. The RNA-only control uses density 1 and primary PDF 100;
-  BranchSync uses $C_y=0.5$, density 10, primary PDF 0.1 and secondary PDF 100.
+- [Balanced Gaussian bump](balancedGaussianbump.ipynb): compare trajectories
+  with and without synchronization while keeping total mass constant.
+- [Unbalanced Gaussian bump](unbalancedGaussianbump.ipynb): repeat the comparison
+  with twice as much mass at the final time as at the start. Colors show the
+  predicted local growth rate along each trajectory.
+- [Cy comparison](cyComparison.ipynb): compare a primary-only model with three
+  synchronized models at $C_y=0.1$, $0.5$ and $0.7$, all initialized identically.
+- [BranchSync](BranchSync.ipynb): fit a time-dependent map and compare the
+  separation of the two branches with and without synchronization.
+  See the [validation results](../../validation.md) for settings and endpoint errors.
 
 ```{toctree}
 :hidden:

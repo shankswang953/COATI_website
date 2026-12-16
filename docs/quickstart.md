@@ -9,9 +9,17 @@ trajectory = result.predict_trajectory()
 result.plot_trajectory()
 ```
 
-Use your prepared NPZ snapshots in this example. For a runnable synthetic
-starter, clone COATI and run `python examples/run_toy.py --dataset gaussian --output outputs/gaussian`.
-Data generators are example scripts, not part of the installed package.
+The example above reads your own snapshots. To try COATI without preparing data,
+follow the [editable installation instructions](installation.md) and run this
+command from the COATI repository root:
+
+```bash
+python -m examples.synthetic.run_toy --dataset gaussian --output outputs/gaussian
+```
+
+To compare trajectories with and without synchronization, run the
+[balanced Gaussian bump notebook](tutorials/syntheticdata/balancedGaussianbump.ipynb).
+It takes about four minutes on an Apple M3 Max CPU.
 
 ## Choose modalities and population dynamics
 
@@ -36,7 +44,7 @@ Explicit unbalanced mode uses growth_weight=1, mass_loss=True and mass_weight=1.
 These presets are example starting values; inspect `config.to_dict()` and provide
 settings for your data. Paired runs require corresponding primary/secondary rows
 within each snapshot. A run with secondary data can still select multimodal=False.
-The automatic FiLM/MLP map is trained first and frozen, as before.
+COATI fits the FiLM or MLP map first and holds it fixed during trajectory training.
 
 ## Prepare your AnnData first
 
@@ -86,9 +94,12 @@ Old fit/predict/plot names remain available for existing scripts.
 
 ## Scripts and notebooks
 
+Run these commands from the COATI repository root. For the two `coati` commands,
+supply your own snapshots and the matching AnnData file.
+
 ```bash
-python examples/run_velocity.py --output outputs/velocity-single
-python examples/run_velocity.py --multimodal --unbalanced --output outputs/velocity-multi
+python -m examples.synthetic.run_velocity --output outputs/velocity-single
+python -m examples.synthetic.run_velocity --multimodal --unbalanced --output outputs/velocity-multi
 coati train-vector-field primary.npz --keys t0 t1 --times 0 1 --iterations 200 --output outputs/run
 coati plot-velocity outputs/run cells.h5ad --use-rep X_pca --time-key time --color cell_type --output velocity.pdf
 python -m jupyterlab notebooks/syntheticdata/balancedGaussianbump.ipynb

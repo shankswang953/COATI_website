@@ -11,7 +11,7 @@ COATI (Cross-Omics Aligned Trajectory Inference) reconstructs continuous develop
 
 Observed distributions in both modalities constrain the learned flow. Balanced COATI conserves particle mass; unbalanced COATI additionally learns population growth or depletion. The model keeps the modalities in their own feature spaces instead of merging them into one embedding.
 
-[Read the Model formulation and Parameters](model.md)
+[Model formulation and parameters](model.md)
 
 ```python
 import coati as ct
@@ -21,7 +21,7 @@ result = ct.train_vector_field(data, multimodal=False, balanced=True)
 result.plot_trajectory()
 ```
 
-For a short biological example, clone COATI and run [examples/gastrulation/train_balanced.py](https://github.com/shankswang953/COATI/blob/main/examples/gastrulation/train_balanced.py). Dataset-specific preparation is maintained in the repository examples, outside the installed package. The API above reads your prepared embeddings. Validation includes synthetic workflows and biological temporal-holdout tutorials; it does not establish biological superiority.
+The example above reads two snapshots from a NumPy archive. See [input formats](inputs.md) for other data types, or run the [Gaussian bump tutorial](tutorials/syntheticdata/balancedGaussianbump.ipynb) with the supplied data.
 
 ## Paper reproduction models
 
@@ -29,13 +29,10 @@ For a short biological example, clone COATI and run [examples/gastrulation/train
 
 ## Basic workflow
 
-COATI uses time-indexed primary embeddings, such as RNA PCA, and can optionally
-synchronize them with paired secondary embeddings, such as ATAC LSI. A typical
-analysis prepares the embeddings and time labels, trains or loads the cross-modal
-map, fits the vector field, and then performs trajectory inference and downstream
-analysis. Reusable downstream tools are available under `coati.downstream`.
-
-Install the package and run a short end-to-end example:
+In this example, COATI fits a map from RNA to ATAC and then trains the balanced
+model on paired mouse gastrulation data. The short run uses 200 iterations to
+check the installation. Use the paper checkpoints above to inspect predictions
+from the full training runs.
 
 ```bash
 git clone https://github.com/shankswang953/COATI.git
